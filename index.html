@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sipira Design Store</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #0f172a; }
+        ::-webkit-scrollbar-thumb { background: #38bdf8; border-radius: 10px; }
+        
+        /* Glassmorphism Classes */
+        .glass {
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(56, 189, 248, 0.2);
+        }
+        .glass-premium {
+            background: linear-gradient(135deg, rgba(147, 51, 234, 0.15), rgba(56, 189, 248, 0.15));
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        /* Animated Mesh Gradient Background */
+        body {
+            background: linear-gradient(45deg, #020617, #0f172a, #1e1b4b, #020617);
+            background-size: 400% 400%;
+            animation: gradientBg 15s ease infinite;
+        }
+        @keyframes gradientBg {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+    </style>
+</head>
+<body class="text-slate-100 min-h-screen font-sans antialiased selection:bg-sky-500 selection:text-white">
+
+    <div class="fixed top-0 left-0 right-0 z-50 glass border-b border-sky-500/10">
+        <div class="max-w-7xl mx-auto flex justify-between items-center px-6 py-4">
+            <div class="flex items-center space-x-3">
+                <div class="h-10 w-10 rounded-xl bg-gradient-to-tr from-purple-600 to-sky-400 flex items-center justify-center shadow-lg shadow-sky-500/20">
+                    <i class="fa-solid fa-palette text-white text-lg"></i>
+                </div>
+                <span id="nav-brand-name" class="font-bold text-xl tracking-wide bg-gradient-to-r from-purple-400 to-sky-400 bg-clip-text text-transparent">Zuhh Design</span>
+            </div>
+            <div class="flex space-x-2 bg-slate-950/60 p-1.5 rounded-xl border border-white/5">
+                <button id="tab1-btn" onclick="switchTab(1)" class="px-5 py-2.5 rounded-lg text-sm font-medium transition-all duration-300 bg-gradient-to-r from-purple-600 to-sky-500 text-white shadow-lg shadow-sky-500/10">
+                    <i class="fa-solid fa-shop mr-2"></i>Layar 1: Jualan
+                </button>
+                <button id="tab2-btn" onclick="switchTab(2)" class="px-5 py-2.5 rounded-lg text-sm font-medium transition-all duration-300 text-slate-400 hover:text-white hover:bg-white/5">
+                    <i class="fa-solid fa-user-gear mr-2"></i>Layar 2: Admin
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="layer-jualan" class="pt-28 pb-16 px-4 max-w-7xl mx-auto transition-all duration-500 block">
+        
+        <div id="maintenance-screen" class="hidden fixed inset-0 z-40 bg-slate-950 flex flex-col items-center justify-center text-center p-6">
+            <div class="w-24 h-24 rounded-full bg-purple-500/10 border border-purple-500/30 flex items-center justify-center text-purple-400 text-4xl mb-6 animate-pulse">
+                <i class="fa-solid fa-screwdriver-wrench"></i>
+            </div>
+            <h1 class="text-3xl md:text-4xl font-extrabold text-white mb-3">Under Maintenance</h1>
+            <p class="text-slate-400 max-w-md">Website kami sedang dalam perbaikan untuk meningkatkan performa. Kami akan segera kembali!</p>
+        </div>
+
+        <div class="relative rounded-3xl overflow-hidden mb-12 shadow-2xl shadow-purple-950/20 border border-white/5">
+            <div class="absolute inset-0 bg-gradient-to-r from-slate-950 via-slate-950/70 to-transparent z-10"></div>
+            <div class="absolute -right-10 -top-10 w-96 h-96 bg-purple-600/20 rounded-full blur-3xl"></div>
+            <div class="absolute right-20 bottom-0 w-72 h-72 bg-sky-600/10 rounded-full blur-3xl"></div>
+            
+            <div class="relative z-20 px-8 py-16 md:px-12 md:py-20 max-w-2xl">
+                <span class="inline-block px-3 py-1 bg-sky-500/10 text-sky-400 text-xs font-semibold tracking-wider uppercase rounded-full mb-4 border border-sky-500/20">Official Store</span>
+                <h1 id="hero-store-name" class="text-4xl md:text-5xl font-black text-white leading-tight mb-4">Zuhh Design Store</h1>
+                <p class="text-slate-300 text-base md:text-lg mb-8">Temukan aset visual premium, desain UI/UX interaktif, dan template website modern berkualitas HD untuk menunjang performa bisnismu.</p>
+                <a href="#katalog-produk" class="px-6 py-3.5 bg-gradient-to-r from-purple-600 to-sky-500 hover:from-purple-500 hover:to-sky-400 text-white font-semibold rounded-xl shadow-lg shadow-sky-500/20 transition-all duration-300 inline-flex items-center group">
+                    Eksplor Desain <i class="fa-solid fa-arrow-right ml-2 group-hover:translate-x-1 transition-transform"></i>
+                </a>
+            </div>
+        </div>
+
+        <div id="katalog-produk" class="scroll-mt-24">
+            <div class="flex flex-col md:flex-row md:items-center justify-between mb-8 gap-4">
+                <div>
+                    <h2 class="text-2xl font-bold text-white flex items-center gap-2">
+                        <span class="w-1 h-6 bg-sky-500 rounded-full"></span> Koleksi Desain Premium
+                    </h2>
+                    <p class="text-slate-400 text-sm mt-1">Pilih dan download file project berkualitas tinggi.</p>
+                </div>
+            </div>
+
+            <div id="produk-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                <div id="empty-state" class="col-span-full py-16 text-center glass rounded-2xl p-8 border-dashed border-sky-500/30">
+                    <div class="w-16 h-16 bg-slate-900 rounded-full flex items-center justify-center text-slate-500 mx-auto mb-4 text-xl">
+                        <i class="fa-solid fa-box-open"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold text-slate-300">Belum Ada Produk</h3>
+                    <p class="text-slate-500 text-sm mt-1 max-w-xs mx-auto">Silahkan masuk ke Layar Admin untuk menambahkan item jualan pertama kamu.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div id="layer-admin" class="pt-28 pb-16 px-4 max-w-4xl mx-auto transition-all duration-500 hidden">
+        
+        <div id="admin-login-form" class="max-w-md mx-auto mt-8 glass rounded-2xl p-8 shadow-2xl relative overflow-hidden">
+            <div class="absolute -left-10 -top-10 w-40 h-40 bg-purple-600/10 rounded-full blur-2xl"></div>
+            <div class="relative z-10">
+                <div class="text-center mb-8">
+                    <div class="w-14 h-14 bg-gradient-to-tr from-purple-600 to-sky-400 rounded-xl flex items-center justify-center mx-auto text-white text-xl mb-3 shadow-lg">
+                        <i class="fa-solid fa-lock"></i>
+                    </div>
+                    <h2 class="text-2xl font-bold text-white">Admin Gateway</h2>
+                    <p class="text-slate-400 text-sm mt-1">Masukkan kredensial untuk masuk ke control panel</p>
+                </div>
+                
+                <div id="login-error" class="hidden mb-4 p-3 bg-red-500/10 border border-red-500/20 text-red-400 text-xs rounded-xl flex items-center gap-2">
+                    <i class="fa-solid fa-circle-exclamation"></i> Username atau Password salah!
+                </div>
+
+                <div class="space-y-5">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">Username</label>
+                        <input type="text" id="input-username" placeholder="Masukkan username..." class="w-full bg-slate-950/80 border border-white/10 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-sky-500 text-white transition-colors">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">Password</label>
+                        <input type="password" id="input-password" placeholder="Masukkan password..." class="w-full bg-slate-950/80 border border-white/10 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-sky-500 text-white transition-colors">
+                    </div>
+                    <button onclick="handleLogin()" class="w-full py-3.5 bg-gradient-to-r from-purple-600 to-sky-500 hover:from-purple-500 hover:to-sky-400 text-white font-semibold rounded-xl shadow-lg transition-all duration-300 mt-2">
+                        Masuk Sistem
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div id="admin-panel" class="hidden space-y-8">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 glass rounded-2xl p-6">
+                <div class="flex items-center space-x-4">
+                    <div class="w-12 h-12 bg-emerald-500/10 text-emerald-400 rounded-xl flex items-center justify-center text-lg border border-emerald-500/20">
+                        <i class="fa-solid fa-user-shield"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-lg font-bold text-white">Control Panel Active</h2>
+                        <p class="text-slate-400 text-xs">Kelola penuh konfigurasi web jualan secara real-time</p>
+                    </div>
+                </div>
+                <button onclick="handleLogout()" class="px-4 py-2 bg-slate-900 border border-white/10 hover:border-red-500/30 hover:bg-red-500/10 text-slate-300 hover:text-red-400 text-xs font-medium rounded-xl transition-all duration-300">
+                    <i class="fa-solid fa-power-off mr-1.5"></i> Logout Admin
+                </button>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                
+                <div class="glass rounded-2xl p-6 space-y-5">
+                    <h3 class="text-md font-bold text-white flex items-center gap-2 border-b border-white/5 pb-3">
+                        <i class="fa-solid fa-sliders text-purple-400"></i> Pengaturan Umum
+                    </h3>
+                    
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">Nama Toko / Brand</label>
+                        <div class="flex gap-2">
+                            <input type="text" id="setting-store-name" class="flex-1 bg-slate-950/80 border border-white/10 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-sky-500 text-white">
+                            <button onclick="saveStoreName()" class="px-4 py-2 bg-sky-600 hover:bg-sky-500 text-white text-xs font-medium rounded-xl transition-all">Simpan</button>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">Nomor WhatsApp Admin</label>
+                        <div class="flex gap-2">
+                            <input type="text" id="setting-whatsapp" placeholder="Contoh: 628123456789" class="flex-1 bg-slate-950/80 border border-white/10 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-sky-500 text-white">
+                            <button onclick="saveWhatsApp()" class="px-4 py-2 bg-sky-600 hover:bg-sky-500 text-white text-xs font-medium rounded-xl transition-all">Simpan</button>
+                        </div>
+                        <p class="text-[10px] text-slate-500 mt-1">*Gunakan kode negara, contoh langsung: 628xxxxx</p>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">Link Image Banner Pop-Up</label>
+                        <div class="flex gap-2">
+                            <input type="text" id="setting-banner-link" placeholder="https://domain.com/image.jpg" class="flex-1 bg-slate-950/80 border border-white/10 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-sky-500 text-white">
+                            <button onclick="saveBannerLink()" class="px-4 py-2 bg-sky-600 hover:bg-sky-500 text-white text-xs font-medium rounded-xl transition-all">Simpan</button>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">Link Audio File (.mp3)</label>
+                        <div class="flex gap-2">
+                            <input type="text" id="setting-music-link" placeholder="https://domain.com/audio.mp3" class="flex-1 bg-slate-950/80 border border-white/10 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-sky-500 text-white">
+                            <button onclick="saveMusicLink()" class="px-4 py-2 bg-sky-600 hover:bg-sky-500 text-white text-xs font-medium rounded-xl transition-all">Simpan</button>
+                        </div>
+                    </div>
+
+                    <div class="pt-2">
+                        <label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">Status Server Utama (Layar 1)</label>
+                        <div class="flex items-center justify-between p-3 bg-slate-950/60 rounded-xl border border-white/5">
+                            <div class="flex items-center gap-3">
+                                <div id="status-indicator-dot" class="w-3 block h-3 rounded-full bg-emerald-500 animate-pulse"></div>
+                                <span id="status-indicator-text" class="text-sm font-medium text-slate-200">Website Aktif (Live)</span>
+                            </div>
+                            <button id="maintenance-toggle-btn" onclick="toggleMaintenance()" class="px-4 py-2 bg-red-600/20 text-red-400 hover:bg-red-600 hover:text-white border border-red-500/20 text-xs font-semibold rounded-xl transition-all duration-300">
+                                Aktifkan Maintenance
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass rounded-2xl p-6 space-y-4">
+                    <h3 class="text-md font-bold text-white flex items-center gap-2 border-b border-white/5 pb-3">
+                        <i class="fa-solid fa-circle-plus text-sky-400"></i> Tambah Produk Desain
+                    </h3>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">Nama Produk Desain</label>
+                        <input type="text" id="prod-title" placeholder="Contoh: Logo Vector HD Keren" class="w-full bg-slate-950/80 border border-white/10 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-sky-500 text-white">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">Harga Produk (IDR)</label>
+                        <input type="number" id="prod-price" placeholder="Contoh: 50000" class="w-full bg-slate-950/80 border border-white/10 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-sky-500 text-white">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">Link Foto/Preview Desain</label>
+                        <input type="text" id="prod-image" placeholder="https://link-gambar.com/desain.png" class="w-full bg-slate-950/80 border border-white/10 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-sky-500 text-white">
+                    </div>
+                    <button onclick="addNewProduct()" class="w-full py-3 bg-gradient-to-r from-purple-600 to-sky-500 hover:from-purple-500 hover:to-sky-400 text-white font-semibold rounded-xl shadow-md text-sm transition-all duration-300 pt-2">
+                        Upload Produk Baru
+                    </button>
+                </div>
+            </div>
+
+            <div class="glass rounded-2xl p-6">
+                <h3 class="text-md font-bold text-white flex items-center gap-2 border-b border-white/5 pb-4 mb-4">
+                    <i class="fa-solid fa-boxes-stacked text-amber-400"></i> List Manajemen Produk
+                </h3>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="border-b border-white/10 text-slate-400 text-xs uppercase font-semibold">
+                                <th class="py-3 px-4">Preview</th>
+                                <th class="py-3 px-4">Nama Item</th>
+                                <th class="py-3 px-4">Harga</th>
+                                <th class="py-3 px-4 text-center">Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admin-table-products" class="text-sm divide-y divide-white/5">
+                            </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="popup-banner" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-4 transition-all duration-300">
+        <div class="bg-slate-900 border border-white/10 rounded-3xl overflow-hidden max-w-md w-full shadow-2xl relative animate-scaleUp">
+            <button onclick="closePopup()" class="absolute top-4 right-4 z-10 w-8 h-8 rounded-full bg-slate-950/70 text-slate-400 hover:text-white flex items-center justify-center border border-white/10 backdrop-blur">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="p-2">
+                <img id="popup-img" src="" alt="Banner Pengumuman" class="w-full h-auto object-cover rounded-2xl max-h-[450px]">
+            </div>
+            <div class="p-5 text-center bg-gradient-to-b from-transparent to-slate-950">
+                <h4 class="text-lg font-bold text-white mb-1">Informasi Spesial!</h4>
+                <p class="text-slate-400 text-xs mb-3">Klik tombol di bawah untuk melanjutkan aktivitas belanja kamu.</p>
+                <button onclick="closePopup()" class="w-full py-2.5 bg-sky-500 hover:bg-sky-400 text-white text-xs font-bold rounded-xl transition-colors">
+                    Selesai & Lanjutkan
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <audio id="bg-music" loop class="hidden"></audio>
+
+    <div id="music-widget" class="hidden fixed bottom-6 right-6 z-40 glass rounded-2xl p-3 flex items-center gap-3 border border-sky-500/20 shadow-xl shadow-sky-950/30">
+        <button onclick="toggleAudioPlay()" id="music-play-btn" class="w-10 h-10 rounded-xl bg-gradient-to-tr from-purple-600 to-sky-500 text-white flex items-center justify-center shadow-md">
+            <i class="fa-solid fa-play"></i>
+        </button>
+        <div class="pr-2">
+            <p class="text-[10px] uppercase font-bold tracking-wider text-sky-400">Audio Stream</p>
+            <p class="text-xs text-slate-200 font-medium max-w-[120px] truncate">Backsound Active</p>
+        </div>
+    </div>
+
+
+    <script>
+        // INIT & CORE VARIABLE STATE 
+        let products = JSON.parse(localStorage.getItem('sipira_products')) || [];
+        let storeName = localStorage.getItem('sipira_store_name') || 'Zuhh Design';
+        let whatsappNum = localStorage.getItem('sipira_whatsapp') || '628123456789';
+        let bannerUrl = localStorage.getItem('sipira_banner_url') || '';
+        let musicUrl = localStorage.getItem('sipira_music_url') || '';
+        let isMaintenance = localStorage.getItem('sipira_maintenance') === 'true';
+        let isAdminLoggedIn = false;
+
+        // Auto trigger setup saat web dibuka pertama kali
+        document.addEventListener('DOMContentLoaded', () => {
+            initApp();
+            checkAndShowPopup();
+        });
+
+        function initApp() {
+            // Update Teks Nama Toko di Nav & Hero
+            document.getElementById('nav-brand-name').innerText = storeName;
+            document.getElementById('hero-store-name').innerText = storeName + ' Store';
+            document.getElementById('setting-store-name').value = storeName;
+            
+            // Set input value di admin area
+            document.getElementById('setting-whatsapp').value = whatsappNum;
+            document.getElementById('setting-banner-link').value = bannerUrl;
+            document.getElementById('setting-music-link').value = musicUrl;
+
+            // Engine Trigger Audio
+            const audioObj = document.getElementById('bg-music');
+            if(musicUrl) {
+                audioObj.src = musicUrl;
+                document.getElementById('music-widget').classList.remove('hidden');
+            } else {
+                document.getElementById('music-widget').classList.add('hidden');
+            }
+
+            // Engine Trigger Maintenance Status
+            updateMaintenanceUI();
+            
+            // Render UI Item Produk
+            renderProducts();
+        }
+
+        // NAVIGATION SWITCH TAB ENGINE
+        function switchTab(tabIndex) {
+            const btn1 = document.getElementById('tab1-btn');
+            const btn2 = document.getElementById('tab2-btn');
+            const layer1 = document.getElementById('layer-jualan');
+            const layer2 = document.getElementById('layer-admin');
+
+            if (tabIndex === 1) {
+                btn1.className = "px-5 py-2.5 rounded-lg text-sm font-medium transition-all duration-300 bg-gradient-to-r from-purple-600 to-sky-500 text-white shadow-lg shadow-sky-500/10";
+                btn2.className = "px-5 py-2.5 rounded-lg text-sm font-medium transition-all duration-300 text-slate-400 hover:text-white hover:bg-white/5";
+                layer1.classList.remove('hidden');
+                layer1.classList.add('block');
+                layer2.classList.add('hidden');
+                layer2.classList.remove('block');
+            } else {
+                btn2.className = "px-5 py-2.5 rounded-lg text-sm font-medium transition-all duration-300 bg-gradient-to-r from-purple-600 to-sky-500 text-white shadow-lg shadow-sky-500/10";
+                btn1.className = "px-5 py-2.5 rounded-lg text-sm font-medium transition-all duration-300 text-slate-400 hover:text-white hover:bg-white/5";
+                layer2.classList.remove('hidden');
+                layer2.classList.add('block');
+                layer1.classList.add('hidden');
+                layer1.classList.remove('block');
+                
+                checkLoginStatus();
+            }
+        }
+
+        // LOGIN VALIDATION CONTROLLER
+        function handleLogin() {
+            const user = document.getElementById('input-username').value;
+            const pass = document.getElementById('input-password').value;
+            const errBox = document.getElementById('login-error');
+
+            if (user === 'admin' && pass === 'admin') {
+                isAdminLoggedIn = true;
+                errBox.classList.add('hidden');
+                checkLoginStatus();
+            } else {
+                errBox.classList.remove('hidden');
+            }
+        }
+
+        function handleLogout() {
+            isAdminLoggedIn = false;
+            document.getElementById('input-username').value = '';
+            document.getElementById('input-password').value = '';
+            checkLoginStatus();
+        }
+
+        function checkLoginStatus() {
+            if(isAdminLoggedIn) {
+                document.getElementById('admin-login-form').classList.add('hidden');
+                document.getElementById('admin-panel').classList.remove('hidden');
+                renderAdminProducts();
+            } else {
+                document.getElementById('admin-login-form').classList.remove('hidden');
+                document.getElementById('admin-panel').classList.add('hidden');
+            }
+        }
+
+        // SAVE & UPDATE SETTING SYSTEM VIA ADMIN
+        function saveStoreName() {
+            const inputName = document.getElementById('setting-store-name').value;
+            if(inputName.trim() === '') return alert('Nama toko tidak boleh kosong!');
+            storeName = inputName;
+            localStorage.setItem('sipira_store_name', storeName);
+            initApp();
+            alert('Nama toko berhasil diperbarui!');
+        }
+
+        function saveWhatsApp() {
+            const inputWA = document.getElementById('setting-whatsapp').value;
+            if(inputWA.trim() === '') return alert('Nomor WhatsApp tidak boleh kosong!');
+            whatsappNum = inputWA.replace(/[^0-9]/g, ''); // Ambil angka saja
+            localStorage.setItem('sipira_whatsapp', whatsappNum);
+            renderProducts(); // Re-render biar link produk update nomor baru
+            alert('Nomor WhatsApp order berhasil diperbarui!');
+        }
+
+        function saveBannerLink() {
+            const url = document.getElementById('setting-banner-link').value;
+            bannerUrl = url;
+            localStorage.setItem('sipira_banner_url', url);
+            alert('Setting link banner disimpan!');
+        }
+
+        function saveMusicLink() {
+            const url = document.getElementById('setting-music-link').value;
+            musicUrl = url;
+            localStorage.setItem('sipira_music_url', url);
+            initApp();
+            alert('Setting link audio instrumen disimpan!');
+        }
+
+        // MAINTENANCE CONTROLLER
+        function toggleMaintenance() {
+            isMaintenance = !isMaintenance;
+            localStorage.setItem('sipira_maintenance', isMaintenance);
+            updateMaintenanceUI();
+        }
+
+        function updateMaintenanceUI() {
+            const screen = document.getElementById('maintenance-screen');
+            const dot = document.getElementById('status-indicator-dot');
+            const text = document.getElementById('status-indicator-text');
+            const btn = document.getElementById('maintenance-toggle-btn');
+
+            if(isMaintenance) {
+                screen.classList.remove('hidden');
+                dot.className = "w-3 h-3 rounded-full bg-red-500 animate-pulse";
+                text.innerText = "Maintenance Mode Aktif";
+                text.className = "text-sm font-medium text-red-400";
+                btn.innerText = "Matikan Maintenance";
+                btn.className = "px-4 py-2 bg-emerald-600 text-white hover:bg-emerald-500 text-xs font-semibold rounded-xl transition-all duration-300";
+            } else {
+                screen.classList.add('hidden');
+                dot.className = "w-3 h-3 rounded-full bg-emerald-500 animate-pulse";
+                text.innerText = "Website Aktif (Live)";
+                text.className = "text-sm font-medium text-slate-200";
+                btn.innerText = "Aktifkan Maintenance";
+                btn.className = "px-4 py-2 bg-red-600/20 text-red-400 hover:bg-red-600 hover:text-white border border-red-500/20 text-xs font-semibold rounded-xl transition-all duration-300";
+            }
+        }
+
+        // MODAL BANNER MANAGEMENT ENGINE
+        function checkAndShowPopup() {
+            if(bannerUrl && bannerUrl.trim() !== '' && !isMaintenance) {
+                document.getElementById('popup-img').src = bannerUrl;
+                setTimeout(() => {
+                    document.getElementById('popup-banner').classList.remove('hidden');
+                }, 800);
+            }
+        }
+
+        function closePopup() {
+            document.getElementById('popup-banner').classList.add('hidden');
+            const audioObj = document.getElementById('bg-music');
+            if(musicUrl) {
+                audioObj.play().catch(e => console.log('Autoplay dicegah browser sebelum interaksi klik'));
+                document.getElementById('music-play-btn').innerHTML = '<i class="fa-solid fa-pause"></i>';
+            }
+        }
+
+        // AUDIO TOGGLE ON SCREEN CONTROLLER
+        function toggleAudioPlay() {
+            const audioObj = document.getElementById('bg-music');
+            const btn = document.getElementById('music-play-btn');
+            
+            if (audioObj.paused) {
+                audioObj.play();
+                btn.innerHTML = '<i class="fa-solid fa-pause"></i>';
+            } else {
+                audioObj.pause();
+                btn.innerHTML = '<i class="fa-solid fa-play"></i>';
+            }
+        }
+
+        // FORMAT RUPIAH CURRENCY FILTER
+        function formatRupiah(num) {
+            return new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(num);
+        }
+
+        // REDIRECT CHECKOUT WHATSAPP ENGINE
+        function orderViaWhatsApp(title, price) {
+            const formattedPrice = formatRupiah(price);
+            const textMessage = `Halo Admin *${storeName}*, saya ingin membeli produk desain berikut:\n\n` +
+                                `• *Nama Produk:* ${title}\n` +
+                                `• *Harga:* ${formattedPrice}\n\n` +
+                                `Mohon info detail instruksi pembayarannya ya, terima kasih!`;
+            
+            const encodedText = encodeURIComponent(textMessage);
+            const waUrl = `https://api.whatsapp.com/send?phone=${whatsappNum}&text=${encodedText}`;
+            window.open(waUrl, '_blank');
+        }
+
+        // CRUD: MANAJEMEN DATA PRODUK DESAIN
+        function renderProducts() {
+            const container = document.getElementById('produk-container');
+            const emptyState = document.getElementById('empty-state');
+            
+            const items = container.querySelectorAll('.product-card');
+            items.forEach(el => el.remove());
+
+            if(products.length === 0) {
+                emptyState.classList.remove('hidden');
+            } else {
+                emptyState.classList.add('hidden');
+                products.forEach(item => {
+                    const card = document.createElement('div');
+                    card.className = "product-card glass-premium rounded-2xl overflow-hidden group hover:scale-[1.02] transition-all duration-300 flex flex-col justify-between";
+                    card.innerHTML = `
+                        <div>
+                            <div class="relative overflow-hidden aspect-video bg-slate-950">
+                                <img src="${item.image || 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=500'}" alt="${item.title}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                                <span class="absolute top-3 right-3 px-2.5 py-1 glass text-[10px] font-bold text-sky-400 rounded-lg uppercase tracking-wider">Premium Assets</span>
+                            </div>
+                            <div class="p-5">
+                                <h3 class="font-bold text-base text-white group-hover:text-sky-400 transition-colors line-clamp-1">${item.title}</h3>
+                                <p class="text-sm font-semibold text-emerald-400 mt-2">${formatRupiah(item.price)}</p>
+                            </div>
+                        </div>
+                        <div class="px-5 pb-5">
+                            <button onclick="orderViaWhatsApp('${item.title.replace(/'/g, "\\'")}', ${item.price})" class="w-full py-2.5 bg-slate-950 hover:bg-sky-500 border border-sky-500/30 text-sky-400 hover:text-white text-xs font-bold rounded-xl transition-all duration-300 flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-cart-shopping"></i> Beli Desain Sekarang
+                            </button>
+                        </div>
+                    `;
+                    container.appendChild(card);
+                });
+            }
+        }
+
+        function renderAdminProducts() {
+            const tableBody = document.getElementById('admin-table-products');
+            tableBody.innerHTML = '';
+
+            if(products.length === 0) {
+                tableBody.innerHTML = `<tr><td colspan="4" class="text-center py-6 text-slate-500 text-xs">Belum ada item jualan yang di-upload.</td></tr>`;
+                return;
+            }
+
+            products.forEach((item, index) => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td class="py-3 px-4">
+                        <img src="${item.image}" class="w-12 h-12 object-cover rounded-lg bg-slate-900 border border-white/10">
+                    </td>
+                    <td class="py-3 px-4 font-medium text-white">${item.title}</td>
+                    <td class="py-3 px-4 text-emerald-400 font-semibold">${formatRupiah(item.price)}</td>
+                    <td class="py-3 px-4 text-center">
+                        <button onclick="deleteProduct(${index})" class="p-2 bg-red-500/10 hover:bg-red-500 text-red-400 hover:text-white rounded-lg transition-colors text-xs">
+                            <i class="fa-solid fa-trash-can"></i> Hapus
+                        </button>
+                    </td>
+                `;
+                tableBody.appendChild(tr);
+            });
+        }
+
+        function addNewProduct() {
+            const titleInput = document.getElementById('prod-title');
+            const priceInput = document.getElementById('prod-price');
+            const imgInput = document.getElementById('prod-image');
+
+            if(!titleInput.value || !priceInput.value || !imgInput.value) {
+                return alert('Mohon isi semua field data item jualan baru!');
+            }
+
+            const newProduct = {
+                title: titleInput.value,
+                price: parseFloat(priceInput.value),
+                image: imgInput.value
+            };
+
+            products.push(newProduct);
+            localStorage.setItem('sipira_products', JSON.stringify(products));
+            
+            titleInput.value = '';
+            priceInput.value = '';
+            imgInput.value = '';
+
+            renderProducts();
+            renderAdminProducts();
+            alert('Item produk desain baru berhasil ditambahkan!');
+        }
+
+        function deleteProduct(index) {
+            if(confirm('Apakah kamu yakin ingin menghapus item desain ini?')) {
+                products.splice(index, 1);
+                localStorage.setItem('sipira_products', JSON.stringify(products));
+                renderProducts();
+                renderAdminProducts();
+            }
+        }
+    </script>
+</body>
+</html>
